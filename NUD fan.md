@@ -42,7 +42,7 @@ When updated backwards compatibility has to be ensured by the issuer.
   "created_at": <unix timestamp in seconds>,
   "kind": 37701, // as defined in NIP-01 a addressable kind-number is used for this event-type
   "tags": [
-      ["d", <identifier for accounting ledger, should be equal to "id" field for accounting ledger below>],
+      ["d", <identifier for accounting ledger>],
       // remark for this namespace labels: with it, in the future, the kind number could be potentially used for additional 'ledger-meta-data-events' if needed.
       ["L", "leaccountingnip"],
       ["l", "ledger", "leaccountingnip"],
