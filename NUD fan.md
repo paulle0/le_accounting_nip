@@ -62,16 +62,78 @@ When updated backwards compatibility has to be ensured by the issuer.
       "description":<optional further description of the accounting ledger>,
       "parent_id":[<accounting ledger id of parent ledger>, ...],
       "acc_units":[<Allowed unit code for entries, e.g. ISO 4217-like codes for currency ('BTC'), but also sth like 'kg', or 'CO2Equ' might be thinkable>, <allowed unit>, ...],
-      "acc_account_categories":[{"id":<ledger account category id>, "name":<string of ledger account category name>, "description":<description of ledger account category>, "parent_id":[<ledger account category id of parent category>, ...]}, {...}, ...],
-      "acc_accounts":[{"id":<ledger account id>, "name":<string of ledger account name>, "description":<description of ledger account>, "parent_id":[<ledger account category id of parent category>, ...]}, {...}, ...],
-      "acc_mvt_type_categories":[{"id":<ledger movement type category id>, "name":<string of ledger movement type category name>, "description":<description of ledger movement type category>, "parent_id":[<ledger movement type category id of parent category>, ...]}, {...}, ...],
-      "acc_mvt_types":[{"id":<ledger movement type id>, "name":<string of ledger movement type name>, "description":<description of ledger movement type>, "parent_id":[<ledger movement type category id of parent category>, ...]}, {...}, ...],
-      "acc_partner_categories":[{"id":<ledger accounting partner category id>, "name":<string of ledger accounting partner category name>, "description":<description of ledger accounting partner category>, "parent_id":[<ledger accounting partner category id of parent category>, ...]}, {...}, ...],
-      "acc_partners":[{"id":<ledger accounting partner id>, "name":<string of ledger accounting partner name>, "description":<description of ledger accounting partner>, "parent_id":[<ledger accounting partner category id of parent category>, ...], }, {...}, ...],
-      "acc_accountant_categories":[{"id":<ledger accounting accountant category id>, "name":<string of ledger accounting accountant category name>, "description":<description of ledger accounting accountant category>, "parent_id":[<ledger accounting accountant category id of parent category>, ...]}, {...}, ...],
-      "acc_accountants":[{"id":<accountant id>, "name":<string of accountant name>, "description":<description of accountant>, "parent_id":[<ledger accounting accountant category id of parent category>, ...], "pubkey":[<accountant pubkey>, ...]}, {...}, ...],
-      "acc_rule_categories":[{"id":<ledger accounting rule category id>, "name":<string of ledger accounting rule category name>, "description":<description of ledger accounting rule category>, "parent_id":[<ledger accounting rule category id of parent category>, ...]}, {...}, ...],
-      "acc_rules":[{"id":<ledger accounting rule id>, "name":<string of ledger accounting rule name>, "description":<description of ledger accounting rule>, "parent_id":[<ledger accounting rule category id of parent category>, ...], "rule":[<tbd, sth where you could specify, e.g. accountant or accountant role xy can just book on accounts yz, etc.>,...]}, {...}, ...],
+      "acc_account_categories":
+          [ { 
+          "id":<ledger account category id>, 
+          "name":<string of ledger account category name>, 
+          "description":<description of ledger account category>, 
+          "parent_id":[<ledger account category id of parent category>, ...]
+          }, {...}, ...],
+      "acc_accounts":
+          [ {
+          "id":<ledger account id>, 
+          "name":<string of ledger account name>, 
+          "description":<description of ledger account>, 
+          "parent_id":[<ledger account category id of parent category>, ...]
+          }, {...}, ...],
+      "acc_mvt_type_categories":
+          [ {
+          "id":<ledger movement type category id>, 
+          "name":<string of ledger movement type category name>, 
+          "description":<description of ledger movement type category>, 
+          "parent_id":[<ledger movement type category id of parent category>, ...]
+          }, {...}, ...],
+      "acc_mvt_types":
+          [ {
+          "id":<ledger movement type id>, 
+          "name":<string of ledger movement type name>, 
+          "description":<description of ledger movement type>, 
+          "parent_id":[<ledger movement type category id of parent category>, ...]
+          }, {...}, ...],
+      "acc_partner_categories":
+          [ {
+          "id":<ledger accounting partner category id>, 
+          "name":<string of ledger accounting partner category name>, 
+          "description":<description of ledger accounting partner category>, 
+          "parent_id":[<ledger accounting partner category id of parent category>, ...]
+          }, {...}, ...],
+      "acc_partners":
+          [ {
+          "id":<ledger accounting partner id>, 
+          "name":<string of ledger accounting partner name>, 
+          "description":<description of ledger accounting partner>, 
+          "parent_id":[<ledger accounting partner category id of parent category>, ...], 
+          }, {...}, ...],
+      "acc_accountant_categories":
+          [ {
+          "id":<ledger accounting accountant category id>, 
+          "name":<string of ledger accounting accountant category name>, 
+          "description":<description of ledger accounting accountant category>, 
+          "parent_id":[<ledger accounting accountant category id of parent category>, ...]
+          }, {...}, ...],
+      "acc_accountants":
+          [ {
+          "id":<accountant id>, 
+          "name":<string of accountant name>, 
+          "description":<description of accountant>, 
+          "parent_id":[<ledger accounting accountant category id of parent category>, ...], 
+          "pubkey":[<accountant pubkey>, ...]
+          }, {...}, ...],
+      "acc_rule_categories":
+          [ {
+          "id":<ledger accounting rule category id>, 
+          "name":<string of ledger accounting rule category name>, 
+          "description":<description of ledger accounting rule category>, 
+          "parent_id":[<ledger accounting rule category id of parent category>, ...]
+          }, {...}, ...],
+      "acc_rules":
+          [ {
+          "id":<ledger accounting rule id>, 
+          "name":<string of ledger accounting rule name>, 
+          "description":<description of ledger accounting rule>, 
+          "parent_id":[<ledger accounting rule category id of parent category>, ...], 
+          "rule":[<tbd, sth where you could specify, e.g. accountant or accountant role xy can just book on accounts yz, etc.>,...]
+          }, {...}, ...],
       <more individually needed Data could be included (e.g. add new data element: "xy":<zz>,)>,
   }",
   "sig": <64-bytes lowercase hex of the signature of the sha256 hash of the serialized event data, which is the same as the "id" field>
